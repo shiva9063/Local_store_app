@@ -186,13 +186,34 @@ def dry_fruits():
 
 # ---------------- ADD TO CART ----------------
 
-@app.route("/add_to_cart/<int:product_id>", methods=["POST"])
-def add_to_cart(product_id):
+@app.route("/cart")
+def add_to_cart():
 
-    # TODO: Add cart logic here
+    products = []
 
-    return redirect(url_for("home"))
+    return render_template(
+        "add_to_cart.html",
+        products=products,
+        total_items=0,
+        total_price=0,
+        delivery_charge=0,
+        grand_total=0
+    )
 
+
+@app.route("/wishlist", methods=['GET', 'POST'])
+def wishlist():
+
+    if request.method == 'POST':
+        # Add wishlist functionality here
+        pass
+
+    products = []
+
+    return render_template(
+        'wishlist.html',
+        products=products
+    )
 
 # ---------------- RUN APPLICATION ----------------
 

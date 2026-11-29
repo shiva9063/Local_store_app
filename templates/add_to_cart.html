@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart - Local Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/add_to_cart.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <a href="{{ url_for('home') }}">Local Store</a>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{url_for('account')}}">My Account</a>
+            <a href="{{ url_for('wishlist') }}">Wishlist ❤️</a>
+            <a href="{{ url_for('add_to_cart') }}" class="active">Cart 🛒</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CART SECTION -->
+    <main class="cart-container">
+
+        <div class="cart-heading">
+            <h1>My Shopping Cart 🛒</h1>
+            <p>Review your selected products before checkout.</p>
+        </div>
+
+
+        <div class="cart-layout">
+
+            <!-- CART PRODUCTS -->
+            <div class="cart-products">
+
+                {% if products %}
+
+                    {% for product in products %}
+
+                    <div class="cart-card">
+
+                        <div class="product-image">
+                            <img src="{{ url_for('static',
+                            filename='images/products/' + product.image) }}"
+                            alt="{{ product.name }}">
+                        </div>
+
+                        <div class="product-details">
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p>{{ product.category }}</p>
+
+                            <h4>₹{{ product.price }}</h4>
+
+                            <form action="{{ url_for('update_cart',
+                            product_id=product.id) }}" method="POST">
+
+                                <label>Quantity:</label>
+
+                                <input type="number"
+                                       name="quantity"
+                                       value="{{ product.quantity }}"
+                                       min="1">
+
+                                <button type="submit">
+                                    Update
+                                </button>
+
+                            </form>
+
+                            <form action="{{ url_for('remove_cart',
+                            product_id=product.id) }}" method="POST">
+
+                                <button type="submit" class="remove-btn">
+                                    Remove
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-cart">
+
+                        <div class="empty-icon">🛒</div>
+
+                        <h2>Your Cart is Empty!</h2>
+
+                        <p>Add some products to your shopping cart.</p>
+
+                        <a href="{{ url_for('home') }}">
+                            Continue Shopping
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            {% if products %}
+
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span>{{ total_items }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ total_price }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery Charges</span>
+                    <span>₹{{ delivery_charge }}</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <span>₹{{ grand_total }}</span>
+                </div>
+
+                <button class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Local Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,36 +1,132 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Account - Local Store</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/home.css') }}">
+          href="{{ url_for('static', filename='css/account.css') }}">
 </head>
+
 <body>
 
+    <!-- HEADER -->
+
     <header class="header">
-        <div class="logo">🥬 Local Store</div>
-        <a href="{{ url_for('home') }}">Back to Home</a>
+
+        <div class="logo">
+            🥬 Local Store
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('wishlist') }}">Wishlist ❤️</a>
+            <a href="{{ url_for('add_to_cart') }}">Cart 🛒</a>
+        </nav>
+
     </header>
 
-    <section style="max-width:600px; margin:50px auto;
-                    padding:30px; background:white;
-                    border-radius:12px;">
 
-<h2>My Account</h2>
+    <!-- ACCOUNT SECTION -->
 
-<p>Name: {{ user.name }} {{ user.surname }}</p>
+    <main class="account-container">
 
-<p>Email: {{ user.email }}</p>
+        <div class="account-heading">
+            <h1>My Account</h1>
+            <p>Manage your personal information and account.</p>
+        </div>
 
-<p>Contact: {{ user.contact }}</p>
 
-<a href="{{ url_for('logout') }}">Logout</a>
+        <div class="account-layout">
 
-    </section>
+            <!-- PROFILE CARD -->
+
+            <aside class="profile-card">
+
+                <div class="profile-icon">
+                    👤
+                </div>
+
+                <h2>{{ user.name }} {{ user.surname }}</h2>
+
+                <p>Local Store Customer</p>
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-btn">
+                    Logout
+                </a>
+
+            </aside>
+
+
+            <!-- ACCOUNT DETAILS -->
+
+            <section class="account-details">
+
+                <h2>Personal Information</h2>
+
+                <div class="detail-box">
+
+                    <div class="detail-item">
+                        <label>First Name</label>
+                        <p>{{ user.name }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Last Name</label>
+                        <p>{{ user.surname }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Email Address</label>
+                        <p>{{ user.email }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Mobile Number</label>
+                        <p>{{ user.contact }}</p>
+                    </div>
+
+                </div>
+
+
+                <h2 class="quick-heading">Quick Links</h2>
+
+                <div class="quick-links">
+
+                    <a href="{{ url_for('add_to_cart') }}">
+                        🛒
+                        <span>My Cart</span>
+                    </a>
+
+                    <a href="{{ url_for('wishlist') }}">
+                        ❤️
+                        <span>My Wishlist</span>
+                    </a>
+
+                    <a href="{{ url_for('home') }}">
+                        🥬
+                        <span>Continue Shopping</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Local Store. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>

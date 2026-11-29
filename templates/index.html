@@ -52,9 +52,9 @@
 
     {% endif %}
 
-    <a href="#">♡ Wishlist</a>
+    <a href="{{url_for('wishlist')}}">♡ Wishlist</a>
 
-    <a href="#">🛒 Cart</a>
+    <a href="{{url_for('add_to_cart')}}">🛒 Cart</a>
 
 </div>
 
@@ -64,13 +64,12 @@
 <!-- NAVIGATION -->
 <nav class="navbar">
     <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('home', category='Fruits') }}">Fruits</a>
-    <a href="{{ url_for('home', category='Vegetables') }}">Vegetables</a>
-    <a href="{{ url_for('home', category='Dairy') }}">Dairy Products</a>
-    <a href="{{ url_for('home', category='Groceries') }}">Groceries</a>
-    <a href="{{ url_for('home', category='Special Offers') }}">Special Offers</a>
+    <a href="{{ url_for('fruits', category='Fruits') }}">Fruits</a>
+    <a href="{{ url_for('vegetables', category='Vegetables') }}">Vegetables</a>
+    <a href="{{ url_for('dairy_products', category='Dairy') }}">Dairy Products</a>
+    <a href="{{ url_for('groceries', category='Groceries') }}">Groceries</a>
+    <a href="{{ url_for('special_offers', category='Special Offers') }}">Special Offers</a>
 </nav>
-
 
 <!-- HERO SECTION -->
 <section class="hero">
