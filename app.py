@@ -5,6 +5,7 @@ from database.create_table import create_user_table
 from database.insert_data import register_user
 from database.verification import verify_user, check_user_for_otp
 from database.products import get_products
+from database.extract_data import get_products_by_category
 
 app = Flask(__name__)
 app.secret_key = "my_secret_key"
@@ -132,39 +133,58 @@ def logout():
 
 @app.route("/fruits")
 def fruits():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "fruits.html",
-        # user=session.get("user")
+        products=products,
+        user=session.get("user")
     )
 
 
 @app.route("/vegetables")
 def vegetables():
-
+    category = request.args.get('category')
+    print(category)
+    products=get_products_by_category(category)
+    
     return render_template(
         "vegetables.html",
+        products=products,
         user=session.get("user")
     )
 
 
 @app.route("/groceries")
 def groceries():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "groceries.html",
+        products=products,
         user=session.get("user")
     )
 
 
 @app.route("/dairy-products")
 def dairy_products():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "dairy_products.html",
+        products=products,
         user=session.get("user")
     )
 
+@app.route("/dry-fruits")
+def dry_fruits():
+    category = request.args.get('category')
+    products=get_products_by_category(category)
+    return render_template(
+        "dry_fruits.html",
+        products=products,
+        user=session.get("user")
+    )
 
 @app.route("/special-offers")
 def special_offers():
@@ -174,14 +194,6 @@ def special_offers():
         user=session.get("user")
     )
 
-
-@app.route("/dry-fruits")
-def dry_fruits():
-
-    return render_template(
-        "dry_fruits.html",
-        user=session.get("user")
-    )
 
 
 # ---------------- ADD TO CART ----------------
