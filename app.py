@@ -195,22 +195,22 @@ def special_offers():
     )
 
 
+@app.route('/buy-now/<int:product_id>', methods=['POST'])
+def buy_now(product_id):
+    # Buy product directly
+    return redirect(url_for('home'))
+
+
+@app.route('/cart')
+def view_cart():
+    return render_template('add_to_cart.html')
 
 # ---------------- ADD TO CART ----------------
 
-@app.route("/cart")
-def add_to_cart():
-
-    products = []
-
-    return render_template(
-        "add_to_cart.html",
-        products=products,
-        total_items=0,
-        total_price=0,
-        delivery_charge=0,
-        grand_total=0
-    )
+@app.route('/add-to-cart/<int:product_id>', methods=['POST'])
+def add_to_cart(product_id):
+    # Add product to cart
+    return redirect(url_for('home'))
 
 
 @app.route("/wishlist", methods=['GET', 'POST'])

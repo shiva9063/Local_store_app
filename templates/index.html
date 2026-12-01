@@ -54,7 +54,7 @@
 
     <a href="{{url_for('wishlist')}}">♡ Wishlist</a>
 
-    <a href="{{url_for('add_to_cart')}}">🛒 Cart</a>
+    <a href="{{ url_for('view_cart') }}">🛒 Cart</a>
 
 </div>
 
@@ -102,22 +102,22 @@
 
     <div class="category-list">
 
-        <a href="{{ url_for('home', category='Fruits') }}" class="category-card">
+        <a href="{{ url_for('fruits', category='Fruits') }}" class="category-card">
             <span>🍎</span>
             <h3>Fruits</h3>
         </a>
 
-        <a href="{{ url_for('home', category='Vegetables') }}" class="category-card">
+        <a href="{{ url_for('vegetables', category='Vegetables') }}" class="category-card">
             <span>🥦</span>
             <h3>Vegetables</h3>
         </a>
 
-        <a href="{{ url_for('home', category='Dairy') }}" class="category-card">
+        <a href="{{ url_for('dairy_products', category='Dairy') }}" class="category-card">
             <span>🥛</span>
             <h3>Dairy</h3>
         </a>
 
-        <a href="{{ url_for('home', category='Groceries') }}" class="category-card">
+        <a href="{{ url_for('groceries', category='Groceries') }}" class="category-card">
             <span>🌾</span>
             <h3>Groceries</h3>
         </a>
@@ -127,7 +127,7 @@
             <h3>Eggs</h3>
         </a>
 
-        <a href="{{ url_for('home', category='Dry Fruits') }}" class="category-card">
+        <a href="{{ url_for('dry_fruits', category='Dry Fruits') }}" class="category-card">
             <span>🥜</span>
             <h3>Dry Fruits</h3>
         </a>
@@ -178,14 +178,25 @@
 
                     <strong>₹{{ product.price }}</strong>
 
-                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}"
-                          method="POST">
+                <!-- ADD TO CART -->
+                <form action="{{ url_for('add_to_cart', product_id=product['id']) }}"
+                    method="POST">
 
-                        <button type="submit" class="buy-btn">
-                            Buy
-                        </button>
+                    <button type="submit" class="cart-btn">
+                        Add to Cart
+                    </button>
 
-                    </form>
+                </form>
+
+                <!-- BUY NOW -->
+                <form action="{{ url_for('buy_now', product_id=product['id']) }}"
+                    method="POST">
+
+                    <button type="submit" class="buy-btn">
+                        Buy Now
+                    </button>
+
+                </form>
 
                 </div>
 
