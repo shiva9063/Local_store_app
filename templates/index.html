@@ -54,7 +54,7 @@
 
     <a href="{{url_for('wishlist')}}">♡ Wishlist</a>
 
-    <a href="{{ url_for('view_cart') }}">🛒 Cart</a>
+    <a href="{{ url_for('cart.my_cart') }}">🛒 Cart</a>
 
 </div>
 
@@ -179,12 +179,11 @@
                     <strong>₹{{ product.price }}</strong>
 
                 <!-- ADD TO CART -->
-                <form action="{{ url_for('add_to_cart', product_id=product['id']) }}"
+                <form action="{{ url_for('cart.add_to_cart_route',
+                         product_id=product['id']) }}"
                     method="POST">
 
-                    <button type="submit" class="cart-btn">
-                        Add to Cart
-                    </button>
+                    <button type="submit">Add to Cart</button>
 
                 </form>
 

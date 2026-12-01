@@ -1,5 +1,6 @@
 
-from flask import Flask, request, render_template, redirect, url_for, session
+from flask import Flask, request, render_template, redirect, url_for, session,Blueprint 
+from cart_routes import cart_bp
 
 from database.create_table import create_user_table
 from database.insert_data import register_user
@@ -10,7 +11,7 @@ from database.extract_data import get_products_by_category
 app = Flask(__name__)
 app.secret_key = "my_secret_key"
 
-
+app.register_blueprint(cart_bp)
 # ---------------- HOME PAGE ----------------
 
 @app.route("/")
@@ -201,16 +202,8 @@ def buy_now(product_id):
     return redirect(url_for('home'))
 
 
-@app.route('/cart')
-def view_cart():
-    return render_template('add_to_cart.html')
-
 # ---------------- ADD TO CART ----------------
 
-@app.route('/add-to-cart/<int:product_id>', methods=['POST'])
-def add_to_cart(product_id):
-    # Add product to cart
-    return redirect(url_for('home'))
 
 
 @app.route("/wishlist", methods=['GET', 'POST'])
