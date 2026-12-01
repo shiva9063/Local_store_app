@@ -66,6 +66,29 @@
                             </p>
 
                         </div>
+                        <!-- REMOVE PARTICULAR PRODUCT -->
+                        <form action="{{ url_for('cart.remove_from_cart', product_id=item.product_id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Remove this product from cart?');">
+
+                            <button type="submit" class="remove-btn">
+                                Remove ❌
+                            </button>
+
+                        </form>
+                        <!-- BUY NOW BUTTON -->
+                    <div class="cart-actions">
+
+                        <form action="{{ url_for('buy_now', product_id=item.product_id) }}"
+                            method="POST">
+
+                            <button type="submit" class="buy-btn">
+                                Buy Now
+                            </button>
+
+                        </form>
+
+                    </div>
 
                     </div>
 
@@ -118,6 +141,16 @@
                 <button class="checkout-btn">
                     Proceed to Checkout
                 </button>
+                <!-- REMOVE ALL PRODUCTS -->
+                <form action="{{ url_for('cart.clear_cart') }}"
+                    method="POST"
+                    onsubmit="return confirm('Are you sure you want to remove all products?');">
+
+                    <button type="submit" class="clear-cart-btn">
+                        Clear Cart 🗑️
+                    </button>
+
+                </form>
 
             </div>
 
