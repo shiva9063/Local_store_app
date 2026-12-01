@@ -5,6 +5,7 @@ from database.create_table import create_user_table
 from database.insert_data import register_user
 from database.verification import verify_user, check_user_for_otp
 from database.products import get_products
+from database.extract_data import get_products_by_category
 
 app = Flask(__name__)
 app.secret_key = "my_secret_key"
@@ -132,39 +133,58 @@ def logout():
 
 @app.route("/fruits")
 def fruits():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "fruits.html",
-        # user=session.get("user")
+        products=products,
+        user=session.get("user")
     )
 
 
 @app.route("/vegetables")
 def vegetables():
-
+    category = request.args.get('category')
+    print(category)
+    products=get_products_by_category(category)
+    
     return render_template(
         "vegetables.html",
+        products=products,
         user=session.get("user")
     )
 
 
 @app.route("/groceries")
 def groceries():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "groceries.html",
+        products=products,
         user=session.get("user")
     )
 
 
 @app.route("/dairy-products")
 def dairy_products():
-
+    category = request.args.get('category')
+    products=get_products_by_category(category)
     return render_template(
         "dairy_products.html",
+        products=products,
         user=session.get("user")
     )
 
+@app.route("/dry-fruits")
+def dry_fruits():
+    category = request.args.get('category')
+    products=get_products_by_category(category)
+    return render_template(
+        "dry_fruits.html",
+        products=products,
+        user=session.get("user")
+    )
 
 @app.route("/special-offers")
 def special_offers():
@@ -175,30 +195,22 @@ def special_offers():
     )
 
 
-@app.route("/dry-fruits")
-def dry_fruits():
+@app.route('/buy-now/<int:product_id>', methods=['POST'])
+def buy_now(product_id):
+    # Buy product directly
+    return redirect(url_for('home'))
 
-    return render_template(
-        "dry_fruits.html",
-        user=session.get("user")
-    )
 
+@app.route('/cart')
+def view_cart():
+    return render_template('add_to_cart.html')
 
 # ---------------- ADD TO CART ----------------
 
-@app.route("/cart")
-def add_to_cart():
-
-    products = []
-
-    return render_template(
-        "add_to_cart.html",
-        products=products,
-        total_items=0,
-        total_price=0,
-        delivery_charge=0,
-        grand_total=0
-    )
+@app.route('/add-to-cart/<int:product_id>', methods=['POST'])
+def add_to_cart(product_id):
+    # Add product to cart
+    return redirect(url_for('home'))
 
 
 @app.route("/wishlist", methods=['GET', 'POST'])

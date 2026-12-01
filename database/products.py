@@ -7,7 +7,7 @@ def get_products():
     cursor = conn.cursor()
 
     try:
-        query = "SELECT id, name, category, image FROM products"
+        query = "SELECT id, name, category, image,price,unit FROM products"
         cursor.execute(query)
 
         columns = [col[0] for col in cursor.description]
