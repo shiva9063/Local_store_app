@@ -127,22 +127,44 @@ nav a:hover {
     margin-right: 5px;
 }
 
-/* Add to Cart Button */
-.product-info button {
+
+.product-buttons {
+    display: flex;
+    gap: 10px;
     width: 100%;
-    padding: 12px;
+    align-items: stretch;
+}
+
+.product-buttons form {
+    flex: 1;
+    margin: 0;
+}
+
+.product-buttons button {
+    width: 100%;
+    padding: 12px 5px;
     border: none;
     border-radius: 7px;
-    background: #269447;
-    color: white;
+    color: rgb(255, 255, 255);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.3s;
 }
 
-.product-info button:hover {
-    background: #187535;
+.cart-btn {
+    background: #008748;
+}
+
+.buy-btn {
+    background: #b30000;
+}
+
+.cart-btn:hover {
+    background: #146c43;
+}
+
+.buy-btn:hover {
+    background: #ff0000;
 }
 
 /* Empty Products */

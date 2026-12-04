@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,24 +13,19 @@
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
-
         <div class="logo">
             <a href="{{ url_for('home') }}">Local Store</a>
         </div>
 
         <nav>
             <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{url_for('account')}}">My Account</a>
+            <a href="{{ url_for('account') }}">My Account</a>
             <a href="{{ url_for('wishlist') }}">Wishlist ❤️</a>
-            <a href="{{ url_for('add_to_cart') }}" class="active">Cart 🛒</a>
+            <a href="{{ url_for('cart.my_cart') }}">Cart 🛒</a>
         </nav>
-
     </header>
 
-
-    <!-- CART SECTION -->
     <main class="cart-container">
 
         <div class="cart-heading">
@@ -39,58 +33,62 @@
             <p>Review your selected products before checkout.</p>
         </div>
 
-
         <div class="cart-layout">
 
-            <!-- CART PRODUCTS -->
             <div class="cart-products">
 
-                {% if products %}
+                {% if cart_items %}
 
-                    {% for product in products %}
+                    {% for item in cart_items %}
 
                     <div class="cart-card">
 
                         <div class="product-image">
-                            <img src="{{ url_for('static',
-                            filename='images/products/' + product.image) }}"
-                            alt="{{ product.name }}">
+                            {% if item.image %}
+                                <img src="{{ url_for('static', filename='images/products/' ~ item.image) }}"
+                                     alt="{{ item.product_name }}">
+                            {% else %}
+                                <span>🛒</span>
+                            {% endif %}
                         </div>
 
                         <div class="product-details">
 
-                            <h3>{{ product.name }}</h3>
+                            <h3>{{ item.product_name }}</h3>
 
-                            <p>{{ product.category }}</p>
+                            <h4>₹{{ item.price }}</h4>
 
-                            <h4>₹{{ product.price }}</h4>
+                            <p>Quantity: {{ item.quantity }}</p>
 
-                            <form action="{{ url_for('update_cart',
-                            product_id=product.id) }}" method="POST">
-
-                                <label>Quantity:</label>
-
-                                <input type="number"
-                                       name="quantity"
-                                       value="{{ product.quantity }}"
-                                       min="1">
-
-                                <button type="submit">
-                                    Update
-                                </button>
-
-                            </form>
-
-                            <form action="{{ url_for('remove_cart',
-                            product_id=product.id) }}" method="POST">
-
-                                <button type="submit" class="remove-btn">
-                                    Remove
-                                </button>
-
-                            </form>
+                            <p>
+                                Subtotal:
+                                ₹{{ item.price * item.quantity }}
+                            </p>
 
                         </div>
+                        <!-- REMOVE PARTICULAR PRODUCT -->
+                        <form action="{{ url_for('cart.remove_from_cart', product_id=item.product_id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Remove this product from cart?');">
+
+                            <button type="submit" class="remove-btn">
+                                Remove ❌
+                            </button>
+
+                        </form>
+                        <!-- BUY NOW BUTTON -->
+                    <div class="cart-actions">
+
+                        <form action="{{ url_for('buy_now', product_id=item.product_id) }}"
+                            method="POST">
+
+                            <button type="submit" class="buy-btn">
+                                Buy Now
+                            </button>
+
+                        </form>
+
+                    </div>
 
                     </div>
 
@@ -99,26 +97,20 @@
                 {% else %}
 
                     <div class="empty-cart">
-
                         <div class="empty-icon">🛒</div>
-
                         <h2>Your Cart is Empty!</h2>
-
                         <p>Add some products to your shopping cart.</p>
 
                         <a href="{{ url_for('home') }}">
                             Continue Shopping
                         </a>
-
                     </div>
 
                 {% endif %}
 
             </div>
 
-
-            <!-- ORDER SUMMARY -->
-            {% if products %}
+            {% if cart_items %}
 
             <div class="cart-summary">
 
@@ -149,6 +141,16 @@
                 <button class="checkout-btn">
                     Proceed to Checkout
                 </button>
+                <!-- REMOVE ALL PRODUCTS -->
+                <form action="{{ url_for('cart.clear_cart') }}"
+                    method="POST"
+                    onsubmit="return confirm('Are you sure you want to remove all products?');">
+
+                    <button type="submit" class="clear-cart-btn">
+                        Clear Cart 🗑️
+                    </button>
+
+                </form>
 
             </div>
 
@@ -158,8 +160,6 @@
 
     </main>
 
-
-    <!-- FOOTER -->
     <footer>
         <p>© 2026 Local Store. All Rights Reserved.</p>
     </footer>
