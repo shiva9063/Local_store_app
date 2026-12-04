@@ -23,3 +23,23 @@ def get_products():
         cursor.close()
         conn.close()
 
+def get_product_by_id(product_id):
+
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        query = "SELECT * FROM products WHERE id = %s"
+        cursor.execute(query, (product_id,))
+
+        product = cursor.fetchone()
+
+        return product
+
+    except Exception as e:
+        print("Error:", e)
+        return None
+
+    finally:
+        cursor.close()
+        connection.close()

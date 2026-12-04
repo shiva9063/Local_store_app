@@ -1,10 +1,24 @@
+# import mysql.connector
+
+# def get_connection():
+#     conn=mysql.connector.connect(
+#         host='localhost',
+#         user='root',
+#         password='shiva1432',
+#         database='local_store_db'
+#     ) 
+#     return conn 
+
+
+import os
 import mysql.connector
 
 def get_connection():
-    conn=mysql.connector.connect(
-        host='localhost',
-        user='root',
-        password='shiva1432',
-        database='local_store_db'
-    ) 
-    return conn 
+
+    return mysql.connector.connect(
+        host=os.environ.get("DB_HOST"),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME"),
+        port=int(os.environ.get("DB_PORT", 3306))
+    )

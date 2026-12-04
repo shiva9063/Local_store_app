@@ -1,16 +1,17 @@
 
-from flask import Flask, request, render_template, redirect, url_for, session,Blueprint 
+from flask import Flask, request, render_template, redirect, url_for, session,Blueprint ,flash
 from cart_routes import cart_bp
+import os
+
 
 from database.create_table import create_user_table
 from database.insert_data import register_user
 from database.verification import verify_user, check_user_for_otp
-from database.products import get_products
+from database.products import get_products,get_product_by_id
 from database.extract_data import get_products_by_category
 
 app = Flask(__name__)
-app.secret_key = "my_secret_key"
-
+app.secret_key = os.environ.get("my_local_store")
 app.register_blueprint(cart_bp)
 # ---------------- HOME PAGE ----------------
 
@@ -196,10 +197,31 @@ def special_offers():
     )
 
 
-@app.route('/buy-now/<int:product_id>', methods=['POST'])
+@app.route('/buy-now/<int:product_id>', methods=['GET', 'POST'])
 def buy_now(product_id):
-    # Buy product directly
-    return redirect(url_for('home'))
+    # Check login status
+    if 'user' not in session:
+        flash("Please login first to buy products.", "error")
+        return redirect(url_for('login'))
+    product = get_product_by_id(product_id)  # Use your DB function
+
+    if not product:
+        return "Product not found", 404
+
+    if request.method == 'POST':
+
+        quantity = float(request.form.get('quantity', 1))
+
+        if quantity <= 0 or quantity > product['quantity']:
+            flash("Invalid product quantity")
+            return redirect(url_for('buy_now', product_id=product_id))
+
+        # Next: proceed to checkout
+
+    return render_template(
+        'buy_now.html',
+        product=product
+    )
 
 
 # ---------------- ADD TO CART ----------------

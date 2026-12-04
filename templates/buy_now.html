@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Product | Local Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 30px 15px;
+        }
+
+        .buy-container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            gap: 35px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 350px;
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #198754;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .available {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .quantity-section {
+            margin: 20px 0;
+        }
+
+        .quantity-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-controls button {
+            width: 38px;
+            height: 38px;
+            border: none;
+            background: #198754;
+            color: white;
+            font-size: 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .quantity-controls input {
+            width: 75px;
+            height: 38px;
+            text-align: center;
+            font-size: 17px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .total-price {
+            margin: 25px 0;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 14px;
+            background: #b30000;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .buy-button:hover {
+            background: #ff0000;
+        }
+
+        @media (max-width: 650px) {
+            .buy-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .product-image img {
+                height: 220px;
+            }
+        }
+        /* HEADER */
+.header {
+    width: 100%;
+    background: #198754;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 8px;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo span {
+    font-size: 28px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    flex: 1;
+    max-width: 450px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    outline: none;
+    border-radius: 6px 0 0 6px;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 11px 18px;
+    border: none;
+    background: #b30000;
+    color: white;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #ffe082;
+}
+
+/* RESPONSIVE HEADER */
+@media (max-width: 750px) {
+    .header {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .search-box {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        <span>🥬</span>
+        <h2>Local Store</h2>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search for products...">
+        <button type="button">Search</button>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+
+        {% if session.get('user') %}
+            <a href="{{url_for('account')}}">Account</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+
+        <a href="{{ url_for('cart.my_cart') }}">🛒 Cart</a>
+    </nav>
+
+</header>
+
+    <div class="buy-container">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="product-image">
+            <img
+                src="{{ url_for('static', filename='images/' + product.image) }}"
+                alt="{{ product.name }}"
+            >
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="product-details">
+
+            <h2>{{ product.name }}</h2>
+
+            <p>{{ product.description }}</p>
+
+            <div class="price">
+                ₹<span id="unit-price">{{ product.price }}</span>
+                / {{ product.unit }}
+            </div>
+
+            <p class="available">
+                Available: {{ product.quantity }} {{ product.unit }}
+            </p>
+
+            <!-- QUANTITY -->
+            <div class="quantity-section">
+
+                <label>Select Quantity ({{ product.unit }})</label>
+
+                <div class="quantity-controls">
+
+                    <button type="button" onclick="changeQuantity(-1)">
+                        -
+                    </button>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="{{ product.quantity }}"
+                        step="1"
+                        form="buy-form"
+                    >
+
+                    <button type="button" onclick="changeQuantity(1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TOTAL PRICE -->
+            <div class="total-price">
+                Total: ₹<span id="total-price">
+                    {{ product.price }}
+                </span>
+            </div>
+
+            <!-- BUY FORM -->
+            <form
+                id="buy-form"
+                action="{{ url_for('buy_now', product_id=product['id']) }}"
+                method="POST"
+            >
+
+                <button type="submit" class="buy-button">
+                    Proceed to Buy
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        const quantityInput = document.getElementById("quantity");
+
+        const price = parseFloat(
+            document.getElementById("unit-price").textContent
+        );
+
+        const maxQuantity = parseFloat(quantityInput.max);
+
+        function updateTotal() {
+
+            let quantity = parseFloat(quantityInput.value);
+
+            if (!Number.isFinite(quantity) || quantity < 1) {
+                quantity = 1;
+                quantityInput.value = 1;
+            }
+
+            if (quantity > maxQuantity) {
+                quantity = maxQuantity;
+                quantityInput.value = maxQuantity;
+            }
+
+            const total = price * quantity;
+
+            document.getElementById("total-price").textContent =
+                total.toFixed(2);
+        }
+
+        function changeQuantity(value) {
+
+            let quantity = parseFloat(quantityInput.value) || 1;
+
+            quantity += value;
+
+            if (quantity < 1) {
+                quantity = 1;
+            }
+
+            if (quantity > maxQuantity) {
+                quantity = maxQuantity;
+            }
+
+            quantityInput.value = quantity;
+
+            updateTotal();
+        }
+
+        quantityInput.addEventListener("input", updateTotal);
+    </script>
+
+</body>
+</html>
