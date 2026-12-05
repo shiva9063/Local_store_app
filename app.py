@@ -9,9 +9,14 @@ from database.insert_data import register_user
 from database.verification import verify_user, check_user_for_otp
 from database.products import get_products,get_product_by_id
 from database.extract_data import get_products_by_category
+from database.wishlist import add_to_wishlist,get_wishlist,remove_from_wishlist
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY")
+# app.secret_key = os.environ.get("SECRET_KEY")
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "local-store-development-secret-key-123"
+)
 app.register_blueprint(cart_bp)
 # ---------------- HOME PAGE ----------------
 
@@ -228,20 +233,49 @@ def buy_now(product_id):
 
 
 
-@app.route("/wishlist", methods=['GET', 'POST'])
-def wishlist():
+@app.route('/add-to-wishlist/<int:product_id>', methods=['POST'])
+def add_to_wishlist_route(product_id):
 
-    if request.method == 'POST':
-        # Add wishlist functionality here
-        pass
+    if 'user' not in session:
+        flash("Please login to add products to wishlist")
+        return redirect(url_for('login'))
 
-    products = []
+    user_id = session['user']['id']
 
-    return render_template(
-        'wishlist.html',
-        products=products
-    )
+    add_to_wishlist(product_id, user_id)
 
+    flash("Product added to wishlist successfully!")
+
+    return redirect(url_for('home'))
+
+@app.route('/remove-wishlist/<int:product_id>', methods=['POST'])
+def remove_wishlist(product_id):
+
+    if 'user' not in session:
+        flash("Please login first")
+        return redirect(url_for('login'))
+
+    user_id = session['user']['id']
+
+    remove_from_wishlist(product_id, user_id)
+
+    flash("Product removed from wishlist successfully!")
+
+    return redirect(url_for('my_wishlist'))
+
+@app.route('/my-wishlist')
+def my_wishlist():
+
+    if 'user' not in session:
+        flash("Please login to view your wishlist")
+        return redirect(url_for('login'))
+
+    user_id = session['user']['id']
+
+    # We will fetch wishlist products here
+    products=get_wishlist(user_id)
+
+    return render_template('wishlist.html',products=products)
 # ---------------- RUN APPLICATION ----------------
 
 if __name__ == '__main__':

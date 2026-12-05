@@ -52,7 +52,7 @@
 
     {% endif %}
 
-    <a href="{{url_for('wishlist')}}">♡ Wishlist</a>
+    <a href="{{url_for('my_wishlist')}}">♡ Wishlist</a>
 
     <a href="{{ url_for('cart.my_cart') }}">🛒 Cart</a>
 
@@ -167,7 +167,13 @@
             </div>
 
             <div class="product-info">
+                <form action="{{ url_for('add_to_wishlist_route', product_id=product['id']) }}"
+                    method="POST"
+                    class="wishlist-form">
 
+                    <button type="submit" class="wishlist-btn">❤️</button>
+
+                </form>
                 <small>{{ product.category }}</small>
 
                 <h3>{{ product.name }}</h3>
