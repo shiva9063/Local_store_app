@@ -11,7 +11,7 @@ from database.products import get_products,get_product_by_id
 from database.extract_data import get_products_by_category
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("my_local_store")
+app.secret_key = os.environ.get("SECRET_KEY")
 app.register_blueprint(cart_bp)
 # ---------------- HOME PAGE ----------------
 
