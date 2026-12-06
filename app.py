@@ -12,11 +12,11 @@ from database.extract_data import get_products_by_category
 from database.wishlist import add_to_wishlist,get_wishlist,remove_from_wishlist
 
 app = Flask(__name__)
-# app.secret_key = os.environ.get("SECRET_KEY")
-app.secret_key = os.environ.get(
-    "SECRET_KEY",
-    "local-store-development-secret-key-123"
-)
+app.secret_key = os.environ.get("SECRET_KEY")
+# app.secret_key = os.environ.get(
+#     "SECRET_KEY",
+#     "local-store-development-secret-key-123"
+# )
 app.register_blueprint(cart_bp)
 # ---------------- HOME PAGE ----------------
 
