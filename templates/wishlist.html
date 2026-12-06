@@ -45,37 +45,53 @@
 
                 {% for product in products %}
 
-                <div class="wishlist-card">
+                
+                    <div class="wishlist-card">
 
-                    <div class="product-image">
-                        <img src="{{ url_for('static',
-                        filename='images/products/' + product.image) }}"
-                        alt="{{ product.name }}">
-                    </div>
+                        <!-- Clickable product details -->
+                        <a href="{{ url_for('buy_now', product_id=product.id) }}"
+                        class="wishlist-product-link">
 
-                    <div class="product-details">
+                            <div class="product-image">
+                                <img src="{{ url_for('static',
+                                filename='images/products/' + product.image) }}"
+                                alt="{{ product.name }}">
+                            </div>
 
-                        <h3>{{ product.name }}</h3>
+                            <div class="product-details">
 
-                        <p class="category">
-                            {{ product.category }}
-                        </p>
+                                <h3>{{ product.name }}</h3>
 
-                        <p class="price">
-                            ₹{{ product.price }}
-                        </p>
+                                <p class="category">
+                                    {{ product.category }}
+                                </p>
 
+                                <p class="price">
+                                    ₹{{ product.price }}
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                        <!-- Independent buttons -->
                         <div class="product-actions">
 
-                            <button class="cart-btn">
-                                Add to Cart
-                            </button>
+                            <form action="{{ url_for('cart.add_to_cart_route',
+                                        product_id=product.id) }}"
+                                method="POST">
+
+                                <button type="submit" class="cart-btn">
+                                    Add to Cart
+                                </button>
+
+                            </form>
 
                             <form action="{{ url_for('remove_wishlist',
-                            product_id=product.id) }}" method="POST">
+                                        product_id=product.id) }}"
+                                method="POST">
 
-                                <button type="submit"
-                                        class="remove-btn">
+                                <button type="submit" class="remove-btn">
                                     Remove ❤️
                                 </button>
 
@@ -85,7 +101,6 @@
 
                     </div>
 
-                </div>
 
                 {% endfor %}
 
