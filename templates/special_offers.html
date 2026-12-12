@@ -26,44 +26,66 @@
 <section class="products-container">
     {% for product in products %}
     <div class="product-card">
+
+    <div class="product-image">
+
         <img src="{{ url_for('static', filename='images/' + product.image) }}"
              alt="{{ product.name }}">
 
-        <div class="product-info">
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.description }}</p>
+        <span class="fresh-label">Fresh</span>
 
-            <h4>
-                <del>₹{{ product.price }}</del>
-                ₹{{ product.offer_price }}
-            </h4>
+        <!-- WISHLIST BUTTON -->
+        <form action="{{ url_for('add_to_wishlist_route', product_id=product['id']) }}"
+              method="POST"
+              class="wishlist-form">
 
-            <p>{{ product.discount }}% OFF</p>
-            <p>Available: {{ product.quantity }}</p>
+            <button type="submit" class="wishlist-btn">♡</button>
+
+        </form>
+
+    </div>
+
+    <div class="product-info">
+
+        <small>{{ product.category }}</small>
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="unit">{{ product.unit }}</p>
+
+        <div class="product-bottom">
+
+            <strong>₹{{ product.price }}</strong>
 
             <div class="product-buttons">
-                
-                <!-- ADD TO CART -->
-                <form action="{{ url_for('cart.add_to_cart_route',
-                         product_id=product['id']) }}"
-                    method="POST">
 
-                    <button type="submit" class="cart-btn">Add to Cart</button>
+                <!-- ADD TO CART -->
+                <form action="{{ url_for('cart.add_to_cart_route', product_id=product['id']) }}"
+                      method="POST">
+
+                    <button type="submit" class="cart-btn">
+                        Add to Cart
+                    </button>
 
                 </form>
 
                 <!-- BUY NOW -->
                 <form action="{{ url_for('buy_now', product_id=product['id']) }}"
-                    method="POST">
+                      method="GET">
 
                     <button type="submit" class="buy-btn">
                         Buy Now
                     </button>
 
                 </form>
+
             </div>
+
         </div>
+
     </div>
+
+</div>
     {% else %}
     <p>No special offers available right now.</p>
     {% endfor %}

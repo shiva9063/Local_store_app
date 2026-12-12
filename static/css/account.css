@@ -23,10 +23,11 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-.logo {
+.logo a{
     font-size: 25px;
     font-weight: bold;
-    color: #269447;
+    color: #269447; 
+    text-decoration: none;
 }
 
 nav {

@@ -147,20 +147,29 @@
 }
 
 /* LOGO */
+/* LOGO */
 .logo {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.logo a {
     display: flex;
     align-items: center;
     gap: 8px;
     color: white;
-    white-space: nowrap;
-}
-
-.logo span {
-    font-size: 28px;
-}
-
-.logo h2 {
+    text-decoration: none;
     font-size: 22px;
+    font-weight: bold;
+}
+
+.logo a span {
+    font-size: 22px;
+}
+
+.logo a:hover {
+    color: #ffe082;
 }
 
 /* SEARCH */
@@ -231,8 +240,9 @@
 <header class="header">
 
     <div class="logo">
-        <span>🥬</span>
-        <h2>Local Store</h2>
+    <a href="{{ url_for('home') }}">
+        🥬 <span>Local Store</span>
+    </a>
     </div>
 
     <div class="search-box">
