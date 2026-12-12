@@ -46,7 +46,6 @@ def my_cart():
         """, (user_id,))
 
         cart_items = cursor.fetchall()
-
         total_items = sum(item['quantity'] for item in cart_items)
 
         total_price = sum(
